@@ -1,0 +1,8 @@
+<label>Filtrer par statut :</label>
+
+<select [(ngModel)]="statut" (change)="onChange()">
+  <option value="">Tous</option>
+  <option value="EN_ATTENTE">En attente</option>
+  <option value="ACCEPTER">Acceptée</option>
+  <option value="REJETER">Rejetée</option>
+</select>

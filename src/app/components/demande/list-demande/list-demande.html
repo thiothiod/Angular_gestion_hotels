@@ -1,0 +1,69 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>📋 Liste des demandes</h2>
+
+    <div class="header-actions">
+      <button class="btn-primary" (click)="allerAjouter()">
+        ➕ Ajouter
+      </button>
+    </div>
+  </div>
+
+  <app-filtre (statutChange)="filtrer($event)"></app-filtre>
+
+  <div class="table-container">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Chambre</th>
+          <th>Date début</th>
+          <th>Date fin</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let d of demandes">
+          <td>{{ clientsMap[d.clientTel] || d.clientTel }}</td>
+          <td>{{ d.chambreCode }}</td>
+          <td>{{ d.dateDebut | date }}</td>
+          <td>{{ d.dateFin | date }}</td>
+          <td>
+            <span class="badge" [ngClass]="d.statut">
+              {{ d.statut }}
+            </span>
+          </td>
+          <td class="actions">
+            <button class="btn-icon edit" (click)="modifierDemande(d)">
+              ✏️
+            </button>
+            <button class="btn-icon view" (click)="voirDetails(d)">
+              👁️
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<app-modal
+  *ngIf="selectedDemande"
+  [title]="'Détails demande #' + selectedDemande.id"
+  (close)="closeDetails()"
+>
+  <div class="detail-grid">
+    <p><strong>Client :</strong> {{ selectedDemande.clientTel }}</p>
+    <p><strong>Chambre :</strong> {{ selectedDemande.chambreCode }}</p>
+    <p><strong>Date début :</strong> {{ selectedDemande.dateDebut | date }}</p>
+    <p><strong>Date fin :</strong> {{ selectedDemande.dateFin | date }}</p>
+    <p><strong>Statut :</strong> {{ selectedDemande.statut }}</p>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn-secondary" (click)="closeDetails()">Fermer</button>
+  </div>
+</app-modal>

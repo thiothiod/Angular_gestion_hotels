@@ -1,0 +1,80 @@
+<div class="form-container">
+  <h2>➕ Ajouter une demande</h2>
+
+  <p class="error" *ngIf="message">{{ message }}</p>
+
+  <form>
+    <!-- CLIENT -->
+    <fieldset>
+      <legend>👤 Client</legend>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text"
+                 placeholder="Nom"
+                 [(ngModel)]="nom"
+                 name="nom">
+        </div>
+
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text"
+                 placeholder="Prénom"
+                 [(ngModel)]="prenom"
+                 name="prenom">
+        </div>
+
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="text"
+                 placeholder="Téléphone"
+                 [(ngModel)]="tel"
+                 name="tel">
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- RESERVATION -->
+    <fieldset>
+      <legend>🛏️ Réservation</legend>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Date début</label>
+          <input type="date"
+                 [(ngModel)]="dateDebut"
+                 name="dateDebut">
+        </div>
+
+        <div class="form-group">
+          <label>Date fin</label>
+          <input type="date"
+                 [(ngModel)]="dateFin"
+                 name="dateFin">
+        </div>
+
+        <div class="form-group">
+          <label>Chambre</label>
+          <select [(ngModel)]="chambreCode" name="chambreCode">
+            <option value="">-- Sélectionner une chambre --</option>
+            <option *ngFor="let c of chambres" [value]="c.code">
+              {{ c.numero }} - {{ c.type }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- ACTIONS -->
+    <div class="form-actions">
+      <button type="button" class="btn-secondary">
+        Annuler
+      </button>
+
+      <button type="button" class="btn-primary" (click)="enregistrer()">
+        💾 Enregistrer
+      </button>
+    </div>
+  </form>
+</div>
